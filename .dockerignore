@@ -1,0 +1,11 @@
+*
+!manage.py
+!requirements.txt
+!config/
+!accounts/
+!incidents/
+!audit/
+**/__pycache__/
+**/*.py[cod]
+**/*.sqlite3
+**/*.log

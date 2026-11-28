@@ -1,0 +1,16 @@
+name: operacion-escudo
+
+services:
+  api:
+    build: .
+    image: operacion-escudo-api:lab
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:${ESCUDO_PORT:-8000}:8000"
+    volumes:
+      - escudo-data:/app/data
+
+volumes:
+  escudo-data:
