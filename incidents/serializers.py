@@ -16,6 +16,17 @@ INCIDENT_FIELDS = [
     "updated_at",
 ]
 
+EMPLOYEE_READ_FIELDS = [
+    "id",
+    "title",
+    "description",
+    "reporter",
+    "status",
+    "severity",
+    "created_at",
+    "updated_at",
+]
+
 
 class IncidentCreateSerializer(serializers.ModelSerializer):
     reporter = serializers.SlugRelatedField(slug_field="username", read_only=True)
@@ -51,20 +62,11 @@ class IncidentUpdateSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
+
 class IncidentReadSerializer(serializers.ModelSerializer):
     reporter = serializers.SlugRelatedField(slug_field="username", read_only=True)
-   
 
     class Meta:
         model = Incident
-        fields = INCIDENT_FIELDS
-        read_only_fields = [
-            "id",
-            "title",
-            "description",
-            "reporter",
-            "status",
-            "severity",
-            "created_at",
-            "updated_at",
-        ]
+        fields = EMPLOYEE_READ_FIELDS
+        read_only_fields = EMPLOYEE_READ_FIELDS

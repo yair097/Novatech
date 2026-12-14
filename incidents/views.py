@@ -1,9 +1,15 @@
 from rest_framework import mixins, viewsets
+from rest_framework.permissions import IsAuthenticated
 
 from accounts.models import User
 
 from .models import Incident
-from .serializers import IncidentCreateSerializer, IncidentUpdateSerializer, IncidentReadSerializer
+from .permissions import IsAnalystOrAdminForUpdate
+from .serializers import (
+    IncidentCreateSerializer,
+    IncidentReadSerializer,
+    IncidentUpdateSerializer,
+)
 
 
 class IncidentViewSet(
@@ -14,6 +20,7 @@ class IncidentViewSet(
     viewsets.GenericViewSet,
 ):
     http_method_names = ["get", "post", "patch", "head", "options"]
+    permission_classes = [IsAuthenticated, IsAnalystOrAdminForUpdate]
 
     def get_queryset(self):
         queryset = Incident.objects.select_related("reporter").order_by("id")
